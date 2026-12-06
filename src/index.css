@@ -327,7 +327,7 @@
   gap: 16px;
   align-items: center;
   width: fit-content;
-  color: white;
+  color: #fff;
   background: none;
   border: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.55);
@@ -339,12 +339,18 @@
 }
 
 .hero-action.ghost {
-  border-bottom-color: rgba(255, 255, 255, 0.28);
-  color: rgba(255, 255, 255, 0.78);
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
 }
 
 .hero-action span {
-  font-size: 18px;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fff;
 }
 
 .hero-meta {
@@ -392,7 +398,7 @@
   gap: 10px 12px;
   justify-content: flex-end;
   align-items: start;
-  max-width: min(100%, 420px);
+  max-width: min(100%, 640px);
 }
 
 .view-header h2 {
@@ -420,26 +426,39 @@
 
 .view-header-filters .multi-select {
   justify-self: stretch;
-  flex: 1 1 150px;
-  width: clamp(150px, 18vw, 190px);
-  min-width: 150px;
-  max-width: 190px;
+  flex: 1 1 200px;
+  width: clamp(200px, 22vw, 260px);
+  min-width: 200px;
+  max-width: 260px;
 }
 
 .shade-select {
-  width: clamp(150px, 18vw, 190px);
-  min-width: 150px;
-  max-width: 190px;
+  width: clamp(240px, 26vw, 320px);
+  min-width: 240px;
+  max-width: 320px;
+  flex: 1 1 240px;
+}
+
+.shade-select .multi-select-trigger > span:first-child {
+  text-overflow: clip;
+  overflow: visible;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.shade-menu {
+  max-height: none;
+  overflow: visible;
 }
 
 .multi-select-label {
   display: block;
   margin-bottom: 6px;
   color: var(--muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
   text-align: right;
 }
 
@@ -528,10 +547,10 @@
   margin: 8px 0 2px;
   padding: 4px 9px 2px;
   color: var(--muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .multi-select-menu .menu-section:first-child {
@@ -573,10 +592,10 @@
   display: inline-block;
   margin-right: 4px;
   color: var(--navy);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .income-key .income-swatch {
@@ -847,10 +866,10 @@
 .data-table th {
   background: #edf2f5;
   color: var(--navy);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
   white-space: normal;
   vertical-align: bottom;
 }
@@ -1579,15 +1598,24 @@ th {
 .hood-label span {
   display: inline-block;
   transform: translate(-50%, -50%);
-  padding: 2px 6px;
+  padding: 1px 5px;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.9);
   color: var(--navy);
-  font-size: 10px;
+  font-size: 8.5px;
   font-weight: 700;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   pointer-events: none;
+}
+
+.chart-6-table .data-table tbody tr {
+  height: 52px;
+}
+
+.chart-6-table .data-table tbody td {
+  vertical-align: middle;
 }
 
 .map-popup {

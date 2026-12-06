@@ -44,7 +44,7 @@ import {
 const SITE_TITLE = "Manhattan F&B Market Study"
 const GEOJSON_URL = `${import.meta.env.BASE_URL}data/Tracts_26_Neighborhoods.geojson`
 const MILES_TO_METERS = 1609.344
-const ANALYSIS_PDF = `${import.meta.env.BASE_URL}Manhattan_Trade_Area_Analysis_11-23-2026.pdf`
+const ANALYSIS_PDF = `${import.meta.env.BASE_URL}Manhattan_Trade_Area_Analysis_12-03-2026.pdf`
 
 /** Quiet OSM-based tiles: street grid + names, no landuse orange/ferry dashes. */
 const CARTO_KEY = import.meta.env.VITE_CARTO_API_KEY ?? ""
@@ -133,7 +133,11 @@ const LABEL_OFFSETS: Record<string, [number, number]> = {
   "TriBeCa (Waterfront Core)": [-34, -12],
   "TriBeCa (Broadway/Civic)": [34, 12],
   "Hudson Square": [-22, 2],
-  SoHo: [10, -2],
+  SoHo: [12, -8],
+  Chelsea: [-16, 10],
+  "Flatiron District": [18, -14],
+  "Union Square": [0, 14],
+  "Billionaires’ Row": [0, -16],
 }
 
 /** URLs and bare census hosts are linked with a short hostname as link text. */
@@ -325,7 +329,7 @@ function TradeMap({
     const map = L.map(containerRef.current, {
       scrollWheelZoom: true,
       zoomControl: true,
-    }).setView([40.732, -73.992], mode === "sites" ? 13 : 17.25)
+    }).setView([40.732, -73.992], mode === "sites" ? 13 : 13)
 
     L.tileLayer(BASEMAP_URL, {
       attribution: BASEMAP_ATTR,
@@ -363,9 +367,12 @@ function TradeMap({
         tracts.addData(geo)
         if (modeRef.current === "neighborhoods") {
           map.fitBounds(tracts.getBounds(), {
-            padding: [56, 56],
-            maxZoom: 17.5,
+            padding: [16, 16],
+            maxZoom: 14,
           })
+          // Fit alone leaves side water/NJ on a wide short canvas — nudge in one level.
+          const nextZoom = Math.min(map.getZoom() + 1, 14)
+          if (nextZoom > map.getZoom()) map.setZoom(nextZoom)
         }
 
         const buckets: Record<string, LatLngTuple[]> = {}
@@ -744,9 +751,12 @@ const CHART_NOTES: Record<ChartId, readonly string[]> = {
   ],
 }
 
-const CHART3_FOOTNOTE_NOTES = tradeArea.chart3Footnotes.map((fn) =>
-  fn.marker.length <= 2 ? `${fn.marker} ${fn.text}` : `${fn.marker}: ${fn.text}`,
-)
+const CHART3_FOOTNOTE_NOTES = tradeArea.chart3Footnotes.map((fn) => {
+  if (fn.marker.length <= 2) return `${fn.marker} ${fn.text}`
+  // Avoid "Blended: Blended asking rent..." when the text already leads with the label.
+  if (fn.text.startsWith(fn.marker)) return fn.text
+  return `${fn.marker}: ${fn.text}`
+})
 
 function NoteTip({
   notes,
@@ -1005,9 +1015,15 @@ function ResetOrderButton({
   )
 }
 
-function DataTable({ children }: { children: ReactNode }) {
+function DataTable({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
   return (
-    <div className="data-table-wrap">
+    <div className={`data-table-wrap${className ? ` ${className}` : ""}`}>
       <table className="data-table">{children}</table>
     </div>
   )
@@ -1638,7 +1654,7 @@ function SitesDetailPanel({
                 </label>
               }
             />
-            <DataTable>
+            <DataTable className="chart-6-table">
               <thead>
                 <tr>
                   <th className="sticky-col">Tenant Brand / Concept</th>
@@ -2145,7 +2161,6 @@ function SourcesSection() {
 
       <div className="sources-layout">
         <article className="chart-panel">
-          <h3>Numbered Sources</h3>
           <p className="chart-dek">Numbering matches the analysis report.</p>
           <ol className="source-list">
             {tradeArea.references.map((ref) => (
@@ -2182,8 +2197,8 @@ function HomeHero({ onExplore }: { onExplore: () => void }) {
           <p className="hero-dek">
             An interactive walk through Manhattan sites and neighborhoods —
             where the target neighborhoods sit, who lives and works there, and
-            how the three target corridors compare. Every figure was manually
-            picked and verified for this presentation from{" "}
+            how the three target corridors compare. Figures are drawn from the
+            sources listed in{" "}
             <a className="hero-inline-link" href="#sources">
               References &amp; Sources
             </a>

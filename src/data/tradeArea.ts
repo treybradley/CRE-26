@@ -112,11 +112,11 @@ export const EMPLOYEE_STOPS: readonly ShadeStop[] = [
 
 /** Fixed bins across all foot-traffic windows (modeled pedestrians/hour). */
 export const FOOT_TRAFFIC_STOPS: readonly ShadeStop[] = [
-  { max: 200, color: SHADE_COLORS[0], label: "< 200" },
-  { max: 400, color: SHADE_COLORS[1], label: "200–400" },
-  { max: 600, color: SHADE_COLORS[2], label: "400–600" },
-  { max: 900, color: SHADE_COLORS[3], label: "600–900" },
-  { max: Infinity, color: SHADE_COLORS[4], label: "900+" },
+  { max: 200, color: SHADE_COLORS[0], label: "< 200 ppl" },
+  { max: 400, color: SHADE_COLORS[1], label: "200–400 ppl" },
+  { max: 600, color: SHADE_COLORS[2], label: "400–600 ppl" },
+  { max: 900, color: SHADE_COLORS[3], label: "600–900 ppl" },
+  { max: Infinity, color: SHADE_COLORS[4], label: "900+ ppl" },
 ]
 
 export type FootTrafficDay = "weekday" | "weekend"

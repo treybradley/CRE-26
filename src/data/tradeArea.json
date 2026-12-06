@@ -1,5 +1,5 @@
 {
-  "updated": "November 23, 2026",
+  "updated": "December 3, 2026",
   "sites": [
     {
       "id": "university",
@@ -82,7 +82,7 @@
       "hhOver200k": "46.6%",
       "population": "4,875",
       "employees": "51,664",
-      "askingRent": "$83",
+      "askingRent": "$106",
       "medianHhIncome": "$183K",
       "averageHhIncome": "$321K",
       "bachelorsOrHigher": "79.9%",
@@ -454,7 +454,7 @@
       "hhOver200k": "44.2%",
       "population": "18,624",
       "employees": "32,804",
-      "askingRent": "$73‡",
+      "askingRent": "$94",
       "medianHhIncome": "$168K",
       "averageHhIncome": "$283K",
       "bachelorsOrHigher": "91.7%",
@@ -538,7 +538,7 @@
       "hhOver200k": "29.3%",
       "population": "6,390",
       "employees": "20,234",
-      "askingRent": "$148",
+      "askingRent": "$117",
       "medianHhIncome": "$148K",
       "averageHhIncome": "$233K",
       "bachelorsOrHigher": "89.3%",
@@ -660,7 +660,7 @@
       "hhOver200k": "39.0%",
       "population": "10,649",
       "employees": "11,742",
-      "askingRent": "N/A",
+      "askingRent": "$107",
       "medianHhIncome": "$160K",
       "averageHhIncome": "$270K",
       "bachelorsOrHigher": "88.4%",
@@ -1205,7 +1205,7 @@
     },
     {
       "no": "8",
-      "source": "Asking rents: Sotheby's International Realty retail space tracker, November 2026 (final version dated November 19, 2026), compiled from asking rents quoted by landlords' listing agents for available ground-floor and lower-level retail spaces. Blended figures divide total annual asking rent by total square feet quoted. Neighborhoods are as defined in the tracker."
+      "source": "Asking rents: Sotheby’s International Realty retail space tracker, November 2026 (final version dated November 25, 2026), compiled from asking rents quoted by landlords’ listing agents for available ground-floor and lower-level retail spaces. Blended figures divide total annual asking rent by total square feet quoted. Neighborhoods are as defined in the tracker."
     },
     {
       "no": "9",
@@ -1227,7 +1227,7 @@
   "chart3Footnotes": [
     {
       "marker": "Blended",
-      "text": "Blended asking rent: total annual asking rent divided by total square feet quoted (ground floor plus lower and other levels). Where a space has no basement, the blended rent equals the ground-floor rent. Asking rents were quoted by landlords' listing agents in November 2026 and are as of November 19, 2026."
+      "text": "Blended asking rent: total annual asking rent divided by total square feet quoted (ground floor plus lower and other levels). Where a space has no basement, the blended rent equals the ground-floor rent. Asking rents were quoted by landlords’ listing agents in November 2026 and are as of November 25, 2026."
     },
     {
       "marker": "†",
